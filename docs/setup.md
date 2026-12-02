@@ -41,6 +41,14 @@ Many agents now keep their own memory of you and your clients. That gives you tw
 
 Run `prompts/review.md` every week or two. Chat agents won't remember to on their own, so give it a mechanism: a scheduled task if your agent supports one, or a recurring calendar reminder to paste the prompt yourself. Fix duplicates and stale files as they show up.
 
+## 8. Check on every push
+
+`python3 tools/check.py` checks the mechanical rules in seconds: Contact OK lines, secrets, duplicate emails, index drift, broken digest links, relative dates, stale files. The workflow in `.github/workflows/check.yml` runs it on every push to your copy, so a mistake shows up as a red mark on the commit. Add `--denylist FILE` to fail on words that must never appear, for example if you publish a cleaned-up fork.
+
+## 9. A weekly roundup
+
+When several agents write every day, run `prompts/weekly.md`: each agent pushes its week's updates, and one agent merges intake, checks every finished deliverable live, rebuilds `views/` and writes the roundup.
+
 ## Optional: a secret scan
 
 Rule 6 depends on every agent getting it right every time. A free secret scanner (for example, GitHub's own secret scanning, or gitleaks as a GitHub Action) gives you a backstop that flags credentials pushed by mistake. Turn one on if you can.

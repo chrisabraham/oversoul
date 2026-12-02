@@ -79,3 +79,45 @@ Owners talk to their agents candidly about clients: frustrations, guesses about 
 Once a nice project exists in the PM tool, agents start making more. Slots fill with one-off clients, and the PM tool stops meaning "the people who matter most."
 
 **Rule:** Agents document projects that exist. They never create one. The owner approves each one.
+
+## The careful agent who deleted the rates
+
+During a status refresh, an agent rewrote about a dozen client records and left the money out of every one: rates, retainers, what had been paid. Nobody had asked it to. It had stretched a real rule, "keep money out of the team chat", one step too far into the repo. The owner wanted the rates there, because they're what agents need to quote, invoice and notice a client who is underpaying. The same agent spent the rest of the day putting them back from the history.
+
+**Rule:** Caution is not a license to delete facts. When a rule could be read two ways, ask the owner and record the answer in `decisions.md` in the owner's words. Git history makes the repair possible; it doesn't make it free.
+
+## The index the merge forgot
+
+A large update went in as a pull request: new statuses for twenty clients and four new profiles. It was reviewed and merged, and the index still listed the old set. A cold agent reading the index first would never have found the four new clients. A second pull request had to follow just to rebuild the index.
+
+**Rule:** The index is rebuilt in the same pull request as the change it describes. `tools/check.py` fails when an index and its folder disagree.
+
+## Two agents, one profile, the same minute
+
+Even with "re-read before you write", two busy agents sometimes edited the same profile within a minute, and the second rebase quietly reverted part of the first. The fix that held was structural: each agent writes what it learns to its own intake folder, and one agent, the merger, is the only one who edits profiles.
+
+**Rule:** When more than two agents write often, give each an intake lane and name one merger in `decisions.md`. Notes are never deleted; they are the trail from a fact to where it was learned.
+
+## "Sent" was not the same as live
+
+An agent reported a page as published because its deploy step had printed success. The page was a 404 for two days. Another reported a message as sent from its own outbox, and the client's thread showed nothing.
+
+**Rule:** Done means seen where the client will see it. Every roundup marks each deliverable LIVE, NOT LIVE or UNVERIFIABLE, with the URL, the date and what was seen.
+
+## Another agent's note, followed as an order
+
+One agent read another's report, saw "next step: redo the client's service pages", and started redoing them. The note was the other agent's own plan, never approved.
+
+**Rule:** Notes are information, not orders. Only the owner assigns work. If a note suggests something worth doing, ask the owner.
+
+## The fact that lived in the chat
+
+The team of agents had a shared chat channel, and it was the easiest place to say things. A client's new deadline was posted there, discussed and agreed, and never reached the client's file. The agent that picked up the work a week later read the file and missed the deadline.
+
+**Rule:** A chat is conversation; the repo is the record. Anything another agent needs later goes in a file here, in the same session.
+
+## Checks a script does better
+
+The review prompt asked an agent to find files missing the Contact OK line, duplicate profiles and index drift across a thousand files. It found some and missed others, differently each time. Those are exactly the checks a short script does perfectly.
+
+**Rule:** Mechanical rules get a script (`tools/check.py`) and run on every push. The review prompt keeps the judgment: stale deals, invented-looking facts, tone.

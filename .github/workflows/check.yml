@@ -1,0 +1,18 @@
+name: check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: The house follows AGENTS.md
+        run: python tools/check.py .
+      - name: The sample house is clean
+        run: python tools/check.py examples/sample-house --today 2026-05-01
+      - name: The checker catches mistakes
+        run: python -m unittest discover -s tests -v
